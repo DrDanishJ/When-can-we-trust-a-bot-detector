@@ -134,7 +134,37 @@ tests/                     unit tests
 - The article's experiments were run on an AMD Ryzen 5 3600 (6 cores), 16 GB RAM, with `configs/my_pc.yaml`;
   steps 1-8 take about 100 minutes, most of it in steps 1 and 7.
 
-## 7. Citation and licence
+## 7. Second revision (v1.2.0)
+
+Version 1.2.0 adds the analyses of the second review round. They reuse the feature cache and the cached LightGBM
+models of steps 1-2 and write to `results_r2/`, which is included in the repository:
+
+```bash
+# trust gate on Cresci-17 (Fig. 9(b), Section 5.7)
+python scripts/08_trust_gate.py --set trust_gate.dataset=cresci17 paths.results=results_r2 --suffix _cresci17
+python scripts/12_trust_gate_ext.py --set trust_gate.dataset=cresci17 paths.results=results_r2
+# all other checks and the two-panel Fig. 9 (one --set followed by all key=value pairs)
+python scripts/13_r2_checks.py --set paths.results=results_r2 "paths.cresci17=<path to Cresci 2017>"
+python scripts/13_r2_checks.py --part recal --set paths.results=results_r2   # one part only
+```
+
+| File in `results_r2/` | Article |
+|---|---|
+| `tables/r2_artifact_members*` | Section 5.3, Table 8: members of A and of the new IBD features on each dataset |
+| `tables/r2_audit_common` | Table 8, common-set rows |
+| `tables/r2_cross_disjoint` | Table 9, last column; Section 5.3 |
+| `tables/r2_pair_overlap` | Section 4.3: accounts shared by each transfer pair |
+| `tables/r2_crawl_dates`, `tables/r2_crawl_window` | Sections 5.2.1 and 5.3: crawl windows of Cresci-17 |
+| `tables/r2_recal_sweep*`, `tables/r2_recal_min_n` | Table 14, Section 5.6 (both alpha levels) |
+| `tables/r2_lsabre_selection`, `tables/r2_lsabre_drops`, `tables/r2_lsabre_smd` | Section 5.6 |
+| `tables/r2_coverage_variance*` | Section 5.4: partition versus refitting variance |
+| `tables/trust_gate_*_cresci17`, `tables/ext_tg_*`, `tables/table_dauc_diagnostic_cresci17` | Section 5.7, Cresci-17 |
+| `figures/fig9_trust_gate_two_datasets` | Fig. 9 |
+
+The `ext_tg_*` files in `results_r2/` refer to Cresci-17, whereas those in `results/` refer to TwiBot-20. In the
+article, the former Table 14 (comparison with previous studies) is now Table 15.
+
+## 8. Citation and licence
 
 Please cite the article above when using this code (see `CITATION.cff`). The code is released under the MIT
 licence (`LICENSE`). The datasets remain under the terms of their original providers.

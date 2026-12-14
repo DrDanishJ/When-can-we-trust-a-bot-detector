@@ -1,0 +1,5 @@
+dataset,n_usable,n_A,n_new,n_A_and_new,n_new_outside_A
+cresci15,77,15,16,9,7
+cresci17,78,16,16,9,7
+twibot20,62,7,5,0,5
+common to all three,61,6,5,0,5

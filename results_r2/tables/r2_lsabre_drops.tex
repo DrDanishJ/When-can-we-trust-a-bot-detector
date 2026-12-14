@@ -1,0 +1,20 @@
+\begin{tabular}{lrrll}
+\toprule
+test & AUC & drop_vs_original & recall & ambiguous_rate \\
+\midrule
+TwiBot-20 test (in-dataset) & 0.807 & -0.053 & 0.743 ± 0.006 & 0.609 ± 0.008 \\
+original & 0.860 & 0.000 & 0.832 ± 0.003 & 0.549 ± 0.006 \\
+zero_shot_rewrite_mistral & 0.954 & 0.094 & 0.992 ± 0.004 & 0.416 ± 0.056 \\
+zero_shot_rewrite_gemma & 0.936 & 0.076 & 0.978 ± 0.016 & 0.487 ± 0.071 \\
+zero_shot_rewrite_llama & 0.826 & -0.034 & 0.819 ± 0.095 & 0.770 ± 0.027 \\
+few_shot_rewrite_mistral & 0.981 & 0.121 & 1.000 ± 0.000 & 0.277 ± 0.038 \\
+few_shot_rewrite_gemma & 0.933 & 0.073 & 0.982 ± 0.009 & 0.501 ± 0.097 \\
+few_shot_rewrite_llama & 0.924 & 0.064 & 0.955 ± 0.005 & 0.506 ± 0.021 \\
+feature_guidance_rewrite_mistral & 0.954 & 0.094 & 0.995 ± 0.004 & 0.428 ± 0.084 \\
+feature_guidance_rewrite_gemma & 0.939 & 0.079 & 0.990 ± 0.009 & 0.495 ± 0.099 \\
+feature_guidance_rewrite_llama & 0.693 & -0.167 & 0.468 ± 0.086 & 0.836 ± 0.011 \\
+classifier_guidance_rewrite_mistral & 0.872 & 0.012 & 0.854 ± 0.031 & 0.593 ± 0.020 \\
+classifier_guidance_rewrite_gemma & 0.913 & 0.053 & 0.956 ± 0.011 & 0.566 ± 0.038 \\
+classifier_guidance_rewrite_llama & 0.792 & -0.068 & 0.737 ± 0.088 & 0.805 ± 0.019 \\
+\bottomrule
+\end{tabular}
